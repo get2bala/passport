@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f5">
+<title>Passport Photo Studio</title>
+<meta name="description" content="Take or upload a photo, crop to size, and prepare a digital image or print sheet.">
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172b26;background:#f3f6f3;font-synthesis:none;--ink:#172b26;--muted:#687871;--green:#176448;--light:#e9f1eb;--line:#dce5dd}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #70bb9a;outline-offset:3px}a{color:#176448;text-decoration-thickness:1px;text-underline-offset:3px}header{height:76px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center}header .wrap{width:min(1120px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between} .brand{display:flex;align-items:center;gap:11px;font-weight:780;font-size:19px;letter-spacing:-.6px}.brandmark{width:35px;height:35px;background:var(--green);border-radius:10px;position:relative}.brandmark:before{content:"";position:absolute;inset:8px;border:2px solid #fff;border-radius:4px}.brandmark:after{content:"";position:absolute;top:13px;left:13px;width:9px;height:9px;border:2px solid #fff;border-radius:50%}.privacy{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:650;color:var(--muted)}.privacy span{color:#1a754b;font-size:19px}main{width:min(1120px,calc(100% - 40px));margin:48px auto 48px}h1{font-size:clamp(32px,5vw,48px);line-height:1.12;letter-spacing:-2px;margin:0 0 13px;font-weight:760} .subtitle{font-size:17px;color:var(--muted);margin:0;line-height:1.6}.hero{margin-bottom:30px}.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start;gap:22px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 22px #20392c08;padding:24px}.card-title{font-size:17px;font-weight:750;letter-spacing:-.3px;margin:0}.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}.tag{font-size:13px;color:var(--muted);font-weight:600}.stage{height:390px;background:#e9efea;display:flex;align-items:center;justify-content:center;border-radius:12px;position:relative;overflow:hidden;min-height:280px;border:1px solid #dbe5df}.empty{display:flex;align-items:center;flex-direction:column;gap:9px;padding:20px;text-align:center;max-width:280px;z-index:3}.empty h2{font-size:18px;letter-spacing:-.5px;margin:9px 0 0}.empty p{font-size:14px;color:var(--muted);line-height:1.5;margin:0}.placeholder{position:relative;width:140px;height:140px;border:2px dashed #9bb7a8;border-radius:14px;overflow:hidden;background:#f3f7f3}.placeholder:before{content:"";position:absolute;width:52px;height:70px;left:42px;top:21px;border:2px solid #82a490;border-radius:48% 48% 45% 45%;background:#dce8df}.placeholder:after{content:"";position:absolute;top:99px;left:13px;width:110px;height:59px;border:2px solid #82a490;border-radius:48% 48% 0 0;background:#dce8df}.cameraFrame,.cropFrame{position:relative;overflow:hidden;background:#dfe8df;touch-action:none;display:none;box-shadow:0 2px 13px #152b2630}.cameraFrame video,.cropFrame canvas{width:100%;height:100%;display:block;object-fit:cover}.cropFrame{cursor:grab}.cropFrame.dragging{cursor:grabbing}.guides{position:absolute;inset:0;pointer-events:none}.guide-line{position:absolute;left:9%;right:9%;border-top:1.5px dashed rgba(255,255,255,.95);filter:drop-shadow(0 1px 1px #254334);display:flex;justify-content:flex-end;align-items:flex-start;gap:4px}.guide-line label{font-size:11px;background:#173d2cbb;color:#fff;padding:3px 5px;border-radius:4px;position:absolute;top:-10px;right:0}.guide-center{position:absolute;top:8%;bottom:8%;left:50%;border-left:1px dashed #ffffffb0}.guide-oval{position:absolute;left:23%;width:54%;border:1.5px solid #ffffffb0;border-radius:50%;filter:drop-shadow(0 1px 1px #20392c);}.hide{display:none!important}.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btn{border:1px solid #cad9cf;border-radius:10px;background:#fff;color:var(--ink);min-height:47px;padding:10px 15px;font-size:14px;font-weight:720;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}.btn:hover{background:#f0f5f0}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#104d37}.btn.full{flex:1}.btn.small{min-height:38px;padding:7px 11px}.secondary{display:flex;align-items:center;justify-content:space-between;margin-top:15px;gap:12px}.note{font-size:13px;color:var(--muted);line-height:1.55}.size-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.size-btn{border:1px solid var(--line);border-radius:10px;background:white;padding:13px 12px;min-height:77px;text-align:left;position:relative;color:var(--ink)}.size-btn strong{display:block;font-size:16px;letter-spacing:-.3px}.size-btn small{display:block;color:var(--muted);font-size:12px;margin-top:5px;line-height:1.3}.size-btn.active{background:#edf6ef;border:1.5px solid #277954;padding:12.5px 11.5px;box-shadow:0 0 0 1px #277954}.size-btn.active:after{content:"✓";color:var(--green);position:absolute;right:10px;top:9px;font-size:13px;font-weight:800}.section{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}.section .card-title{margin-bottom:12px}.sheet-preview{display:flex;gap:14px;align-items:center;background:#f5f7f5;border:1px solid var(--line);padding:15px;border-radius:12px;margin:13px 0}.sheet{width:78px;aspect-ratio:5/7;flex-shrink:0;background:#fff;box-shadow:0 2px 8px #1a312621;border:1px solid #d9e0da;display:grid;gap:2px;align-content:center;justify-content:center;padding:5px}.sheet .mini{background:#dbe6dd;display:flex;align-items:center;justify-content:center;overflow:hidden}.sheet .mini img{width:100%;height:100%;object-fit:cover}.sheet-info{font-size:14px;color:var(--muted)}.sheet-info strong{display:block;font-size:16px;color:var(--ink);margin-bottom:5px}.download-group{display:grid;gap:9px}.download-group .btn{justify-content:space-between}.download-group .btn small{font-weight:500;opacity:.82;font-size:12px}.crop-controls{margin-top:15px}.zoom-row{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:650;color:var(--muted)}input[type=range]{accent-color:var(--green);flex:1;min-width:0}.adjust-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.check-control{font-size:13px;display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer;white-space:nowrap}input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}.tip{margin-top:22px;display:flex;align-items:flex-start;gap:14px;border:1px solid var(--line);border-radius:12px;padding:17px 19px;background:#f8faf8;color:var(--muted);line-height:1.6;font-size:14px}.tip strong{color:var(--ink);font-size:14px;display:block;margin-bottom:3px}.tip-icon{border:1px solid #b9d0c0;color:var(--green);font-weight:800;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:none}.status{margin-top:10px;font-size:13px;color:var(--green);min-height:1.2em;line-height:1.5}.status.error{color:#a74429}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:20px}.foot a{color:var(--muted)}.modal{position:fixed;inset:0;background:#10251db8;display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}.dialog{background:#fff;padding:20px;border-radius:16px;width:min(650px,100%);max-height:90vh;overflow:auto}.dialog h3{margin:0 0 7px}.dialog p{margin:0 0 12px;font-size:14px;color:var(--muted)}.mark-image{width:100%;max-height:65vh;object-fit:contain;display:block;cursor:crosshair;touch-action:manipulation}.mark-wrap{position:relative;overflow:hidden;background:#e9efea}.mark-dot{position:absolute;width:13px;height:13px;border:2px solid #fff;box-shadow:0 0 0 2px #176448;background:#176448;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#fileInput,#cameraInput{display:none} @media(max-width:760px){header{height:64px}.brand{font-size:17px}.privacy{font-size:11px}header .wrap,main{width:calc(100% - 28px)}main{margin:28px auto}.hero{margin-bottom:23px}.workspace{grid-template-columns:1fr;gap:14px}.card{padding:16px;border-radius:14px}.stage{height:340px}.tip{padding:14px}.foot{padding-bottom:12px}.subtitle{font-size:15px}}@media(max-width:370px){.brand{font-size:15px}.privacy{display:none}.stage{height:290px}.size-btn strong{font-size:15px}}
+
+/* Touch-first editing controls, with all editing still available on desktop. */
+.editor-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.editor-toolbar .btn{min-height:48px;padding:10px 8px;font-size:14px}
+.editor-toolbar .wide{grid-column:1/-1}
+.editor-toolbar .active{background:#e9f3ec;border-color:#76a68a;color:var(--green)}
+.editor-toolbar .icontext{font-size:19px;line-height:1}
+.edit-controls{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.edit-label{font-weight:750;color:var(--ink);font-size:14px;margin-bottom:3px}
+.range-row{display:flex;gap:11px;align-items:center;min-height:42px;justify-content:space-between}
+.range-row label{font-size:14px;color:var(--muted);font-weight:650;width:75px;flex-shrink:0}
+.range-row output{font-size:14px;font-variant-numeric:tabular-nums;font-weight:650;width:43px;text-align:right;flex-shrink:0}
+.range-row input{height:34px;margin:0}
+.check-control{min-height:40px}
+.crop-controls .btn.small{min-height:44px}
+
+
+.edit-note{margin:7px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+
+
+#printArea{display:none}
+@media(max-width:760px){
+  header .wrap,main{width:calc(100% - 24px)}
+  main{margin:22px auto 28px}
+  h1{letter-spacing:-1.5px;font-size:clamp(30px,8.4vw,39px);margin-bottom:8px}
+  .hero{margin-bottom:18px}.subtitle{font-size:16px}
+  .workspace{gap:14px}.card{padding:14px}.card-header{margin-bottom:12px}
+  .stage{min-height:260px;height:clamp(275px,79vw,410px)}
+  .btn,.btn.primary,.btn.small{min-height:48px;font-size:15px}
+  .actions{gap:8px}.actions .btn.full{min-width:0;padding:10px 8px}
+  .size-btn{min-height:76px}.size-btn small{font-size:13px}
+  .download-group .btn{min-height:52px}
+  .range-row{min-height:46px}.range-row input{height:40px}
+  .adjust-row{gap:6px}.adjust-row .btn{flex:1 1 43%}
+  .editor-toolbar .btn{min-height:49px;font-size:15px}
+  .note,.edit-note,.status,
+  .dialog{padding:16px}.modal{padding:10px}.mark-image{max-height:60vh}
+  .tag{font-size:13px}.tip{margin-top:14px}
+}
+@media(max-width:370px){.privacy{display:flex;font-size:11px}.privacy span{font-size:15px}.brandmark{width:30px;height:30px}.brandmark:before{inset:7px}.brandmark:after{top:11px;left:11px;width:8px;height:8px}}
+@page{size:5in 7in;margin:0}
+@media print{
+ html,body{width:5in;height:7in;padding:0!important;margin:0!important;background:#fff}
+ body>header,body>main,body>.modal{display:none!important}
+ #printArea{display:block!important;width:5in;height:7in;padding:0;margin:0;overflow:hidden}
+ #printArea canvas{display:block;width:5in;height:7in}
+}
+
+.file-limit{margin:0 0 12px}
+.file-limit>label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.limit-input{display:flex;border:1px solid #c8d6ce;border-radius:10px;min-height:48px;align-items:center;background:#fff;overflow:hidden}
+.limit-input input{padding:10px 13px;border:0;min-width:0;flex:1;width:100%;font-size:16px;background:transparent;color:var(--ink)}
+.limit-input input:focus{outline:0}.limit-input:focus-within{outline:2px solid #70bb9a}
+.limit-input span{padding:0 14px;color:var(--muted);font-size:14px;font-weight:650}
+.limit-presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.limit-chip{border:1px solid var(--line);border-radius:8px;background:#f6f8f6;color:var(--muted);min-height:40px;padding:7px 10px;font-size:13px;font-weight:650}
+.limit-chip.active{background:#e9f3ec;border-color:#76a68a;color:var(--green)}
+.export-result{background:#edf5ee;border-radius:9px;padding:9px 12px;color:var(--green);font-size:13px;line-height:1.5;margin:8px 0}
+.export-result.error{background:#fff3ed;color:#9b4025}
+@media(max-width:760px){.limit-chip{min-height:44px;flex:1 1 auto;font-size:14px}.file-limit>label{font-size:15px}.export-result{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><div class="brandmark"></div>Passport Photo</div><div class="privacy"><span aria-hidden="true">◉</span> Private · On your device</div></div></header>
+<main>
+<div class="hero"><h1>Your passport photo, simply.</h1><p class="subtitle">Take a photo, fit it to the right size, and save or print.</p></div>
+<div class="workspace">
+<section class="card">
+<div class="card-header"><h2 class="card-title">Your photo</h2><span class="tag" id="photoTag">Ready to start</span></div>
+<div class="stage" id="stage">
+<div class="empty" id="empty"><div class="placeholder" aria-hidden="true"></div><h2>Take or add a photo</h2><p>Use a plain light background, face forward, and include your entire head and shoulders.</p></div>
+<div class="cameraFrame" id="cameraFrame"><video id="video" autoplay playsinline muted></video><div class="guides" id="cameraGuides"></div></div>
+<div class="cropFrame" id="cropFrame" role="img" aria-label="Cropped photo preview. Drag to position and pinch to zoom."><canvas id="preview"></canvas><div class="guides" id="cropGuides"></div></div>
+</div>
+<div class="actions" id="startActions"><button class="btn primary full" id="take">Take photo</button><button class="btn full" id="upload">Upload photo</button></div>
+<div class="actions hide" id="cameraActions"><button class="btn primary full" id="capture">Capture photo</button><button class="btn full" id="cancelCamera">Cancel</button></div>
+<div class="crop-controls hide" id="cropControls">
+<div class="range-row"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="4" step=".01" value="1" aria-label="Crop zoom"><output id="zoomValue" for="zoom">1.0×</output></div>
+<div class="secondary" style="margin-top:1px"><span class="edit-note">Drag to position · Pinch to zoom</span><label class="check-control"><input type="checkbox" id="guideToggle" checked>Guides</label></div>
+<div class="edit-controls">
+<div class="edit-label">Edit photo</div>
+<div class="editor-toolbar">
+<button class="btn" id="rotateLeft"><span class="icontext" aria-hidden="true">↶</span> Rotate left</button>
+<button class="btn" id="rotateRight"><span class="icontext" aria-hidden="true">↷</span> Rotate right</button>
+</div>
+<div class="range-row"><label for="straighten">Straighten</label><input type="range" id="straighten" min="-15" max="15" step="1" value="0"><output id="tiltValue" for="straighten">0°</output></div>
+<div class="adjust-row"><button class="btn small" id="mark">Mark crown &amp; chin</button><button class="btn small hide" id="auto">Auto frame</button><button class="btn small" id="reset">Reset crop</button><button class="btn small" id="resetEdits">Reset edits</button><button class="btn small" id="replace">New photo</button></div>
+</div>
+</div>
+<div class="status" role="status" id="status"></div>
+<input id="fileInput" type="file" accept="image/*"><input id="cameraInput" type="file" accept="image/*" capture="user">
+</section>
+<section class="card">
+<div class="card-header"><h2 class="card-title">Photo size</h2><span class="tag">300 DPI export</span></div>
+<div class="size-options" id="sizes"></div>
+<div class="section"><h2 class="card-title">Save or print</h2>
+<div class="file-limit">
+ <label for="maxKB">Maximum digital file size</label>
+ <div class="limit-input"><input type="number" min="1" max="20000" step="1" inputmode="numeric" id="maxKB" placeholder="No limit" aria-describedby="limitHelp"><span>KB</span></div>
+ <div class="limit-presets" aria-label="Quick file size limits"><button class="limit-chip" data-limit="100" type="button">100 KB</button><button class="limit-chip" data-limit="200" type="button">200 KB</button><button class="limit-chip" data-limit="500" type="button">500 KB</button><button class="limit-chip" data-limit="" type="button">No limit</button></div>
+ <p id="limitHelp" class="edit-note">Only the single JPEG is compressed. Photo dimensions stay unchanged.</p>
+ <p id="exportResult" role="status" class="export-result hide"></p>
+</div>
+<div class="download-group"><button class="btn primary" id="digital" disabled><span>Download photo</span><small id="digitalDetail">600 × 600 JPEG</small></button></div>
+<div class="sheet-preview"><div id="sheet" class="sheet"></div><div class="sheet-info"><strong>5 × 7 inch print sheet</strong><span id="sheetInfo">6 photos on one sheet</span><div style="font-size:12px;margin-top:5px">Ready for a photo lab or home printer</div></div></div>
+<div class="download-group">
+<button class="btn" id="downloadSheet" disabled><span>Download 5×7 sheet</span><small>JPEG</small></button>
+<button class="btn" id="print" disabled><span>Print sheet</span><small>5×7 · Actual size</small></button>
+</div>
+<div class="note" style="margin-top:10px">Print on 5×7 photo paper at 100% / actual size. Disable “fit to page.”</div>
+</div>
+</section>
+</div>
+<div class="tip"><div class="tip-icon">i</div><div><strong>Get it right in the camera.</strong>Use a plain white or off-white background, face forward, and avoid blur, glare or shadows. This tool only sizes, crops and corrects image orientation; it does not replace the background or alter facial features. Retake a photo if your actual head is tilted.</div></div>
+<div class="foot"><span>Photo processing happens on your device. Nothing is uploaded.</span><a href="https://travel.state.gov/en/passports/apply/help/photos.html" target="_blank" rel="noopener">Official U.S. passport photo requirements</a></div>
+</main>
+<div class="modal hide" id="markModal" role="dialog" aria-modal="true" aria-labelledby="markTitle"><div class="dialog"><h3 id="markTitle">Mark top of head</h3><p id="markHelp">Tap the very top of your head (not the edge of the photo).</p><div class="mark-wrap" id="markWrap"><img id="markImg" class="mark-image" alt="Original photo to mark head and chin"></div><div class="actions"><button class="btn" id="markCancel">Cancel</button><button class="btn" id="markRestart">Start over</button></div></div></div>
+<div id="printArea" aria-hidden="true"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const sizes=[
+ {label:'2 × 2 in',desc:'U.S. print passport',w:2,h:2,top:.15,chin:.75,head:.60},
+ {label:'35 × 45 mm',desc:'Common international size',w:35/25.4,h:45/25.4,top:.12,chin:.81,head:.69},
+ {label:'50 × 70 mm',desc:'Large portrait format',w:50/25.4,h:70/25.4,top:.22,chin:.70,head:.48},
+ {label:'30 × 40 mm',desc:'Small ID format',w:30/25.4,h:40/25.4,top:.13,chin:.77,head:.64}
+];
+let index=0,photo=null,originalPhoto=null,photoURL=null,stream=null,zoom=1,offsetX=0,offsetY=0,mode='empty',marks=[],quarter=0,tilt=0,sourceLoad=0;
+const pointers=new Map();let gesture=null;
+const preview=$('preview'),ctx=preview.getContext('2d'),stage=$('stage'),frame=$('cropFrame'),video=$('video');
+function size(){return sizes[index]}
+function pixels(){return {w:Math.round(size().w*300),h:Math.round(size().h*300)}}
+function showStatus(message='',error=false){$('status').textContent=message;$('status').classList.toggle('error',error)}
+function toggleMode(next){mode=next;$('empty').classList.toggle('hide',next!=='empty');$('cameraFrame').style.display=next==='camera'?'block':'none';frame.style.display=next==='crop'?'block':'none';$('startActions').classList.toggle('hide',next!=='empty');$('cameraActions').classList.toggle('hide',next!=='camera');$('cropControls').classList.toggle('hide',next!=='crop');$('photoTag').textContent=next==='crop'?'Adjust crop':next==='camera'?'Live camera':'Ready to start';['digital','downloadSheet','print'].forEach(id=>$(id).disabled=next!=='crop');fitFrames()}
+function guides(){let s=size();for(const id of ['cameraGuides','cropGuides']){$(id).innerHTML='<div class="guide-center"></div><div class="guide-oval" style="top:'+100*s.top+'%;height:'+100*s.head+'%"></div><div class="guide-line" style="top:'+100*s.top+'%"><label>Top of head</label></div><div class="guide-line" style="top:'+100*s.chin+'%"><label>Chin</label></div>'}}
+function fitFrames(){const s=size();const height=Math.min(stage.clientHeight-24,(stage.clientWidth-24)*s.h/s.w);for(const el of [frame,$('cameraFrame')]){el.style.height=height+'px';el.style.width=height*s.w/s.h+'px'}if(photo&&mode==='crop')render()}
+function createSizes(){const container=$('sizes');container.replaceChildren();sizes.forEach((s,i)=>{let b=document.createElement('button');b.className='size-btn'+(i===index?' active':'');b.setAttribute('aria-pressed',i===index?'true':'false');b.innerHTML='<strong>'+s.label+'</strong><small>'+s.desc+'</small>';b.onclick=()=>{if(index===i)return;index=i;createSizes();guides();resetCrop();fitFrames();updateSheet();exportStatus()};container.append(b)})}
+function fitBase(w,h){return Math.max(w/photo.width,h/photo.height)}
+function constrain(){if(!photo)return;let {w,h}=pixels(),sc=fitBase(w,h)*zoom,dx=Math.max(0,(photo.width*sc-w)/2),dy=Math.max(0,(photo.height*sc-h)/2);offsetX=Math.max(-dx,Math.min(dx,offsetX));offsetY=Math.max(-dy,Math.min(dy,offsetY))}
+function render(update=true){if(!photo)return;let {w,h}=pixels();if(preview.width!==w||preview.height!==h){preview.width=w;preview.height=h}constrain();let sc=fitBase(w,h)*zoom,iw=photo.width*sc,ih=photo.height*sc;ctx.imageSmoothingQuality='high';ctx.clearRect(0,0,w,h);ctx.drawImage(photo,(w-iw)/2+offsetX,(h-ih)/2+offsetY,iw,ih);if(update)updateSheet()}
+function setZoomLabel(){$('zoom').value=String(zoom);$('zoomValue').textContent=zoom.toFixed(1)+'×'}
+function resetCrop(){zoom=1;offsetX=offsetY=0;setZoomLabel();if(photo)render()}
+function sheetLayout(){const p=pixels(),gap=20,margin=25;let c=Math.max(1,Math.floor((1500-2*margin+gap)/(p.w+gap))),r=Math.max(1,Math.floor((2100-2*margin+gap)/(p.h+gap)));return {c,r,gap,w:p.w,h:p.h}}
+function updateSheet(){const layout=sheetLayout(),{c,r,w,h,gap}=layout;let sheet=$('sheet');sheet.replaceChildren();sheet.style.gridTemplateColumns='repeat('+c+','+(w/1500*78)+'px)';sheet.style.gridAutoRows=(h/1500*78)+'px';sheet.style.gap=(gap/1500*78)+'px';const img=mode==='crop'&&photo?preview.toDataURL('image/jpeg',.75):null;for(let k=0;k<c*r;k++){let d=document.createElement('div');d.className='mini';if(img){let im=document.createElement('img');im.src=img;im.alt='';d.append(im)}sheet.append(d)}$('sheetInfo').textContent=(c*r)+' photos · '+size().label;$('digitalDetail').textContent=w+' × '+h+' JPEG'}
+function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null}
+async function startCamera(){showStatus();if(window.matchMedia('(pointer: coarse)').matches||!navigator.mediaDevices?.getUserMedia){$('cameraInput').click();return}try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1440}},audio:false});video.srcObject=stream;await video.play();toggleMode('camera')}catch(err){stopCamera();showStatus('Camera unavailable. Use Upload photo, or allow access in browser settings.',true)}}
+function canvasOf(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c}
+function originalCanvas(img){
+ const scale=Math.min(1,2600/Math.max(img.naturalWidth,img.naturalHeight)),c=canvasOf(img.naturalWidth*scale,img.naturalHeight*scale),g=c.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);return c;
+}
+function rotatedDimensions(w,h,turns,degrees){
+ if(Math.abs(turns)%2===1)[w,h]=[h,w];
+ const a=Math.abs(degrees)*Math.PI/180,si=Math.sin(a),co=Math.cos(a);
+ if(a<1e-8)return {w,h};
+ // Largest centered axis-aligned rectangle inside a rotated rectangle; no blank corners.
+ const short=Math.min(w,h),long=Math.max(w,h);
+ let wr,hr;
+ if(short<=2*si*co*long||Math.abs(si-co)<1e-7){
+   const x=.5*short;
+   if(w>=h){wr=x/si;hr=x/co}else{wr=x/co;hr=x/si}
+ }else{
+   const d=co*co-si*si;wr=(w*co-h*si)/d;hr=(h*co-w*si)/d;
+ }
+ return {w:Math.max(1,Math.floor(wr)),h:Math.max(1,Math.floor(hr))};
+}
+function rotateCanvas(source,turns,degrees){
+ if(!turns&&!degrees)return source;
+ const d=rotatedDimensions(source.width,source.height,turns,degrees),out=canvasOf(d.w,d.h),g=out.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,out.width,out.height);
+ g.imageSmoothingQuality='high';g.translate(out.width/2,out.height/2);g.rotate(turns*Math.PI/2+degrees*Math.PI/180);g.drawImage(source,-source.width/2,-source.height/2);return out;
+}
+function syncEditUI(){
+ $('straighten').value=String(tilt);$('tiltValue').textContent=tilt+'°';
+}
+function refreshPhoto(reset=true){
+ if(!originalPhoto)return;
+ photo=rotateCanvas(originalPhoto,quarter,tilt);syncEditUI();
+ if(reset)resetCrop();else render();
+}
+function loadPhoto(src,isFile=false){const serial=++sourceLoad,img=new Image();img.onload=()=>{
+ if(serial!==sourceLoad){if(isFile)URL.revokeObjectURL(src);return}
+ stopCamera();if(photoURL&&photoURL.startsWith('blob:'))URL.revokeObjectURL(photoURL);
+ photoURL=src;originalPhoto=originalCanvas(img);photo=originalPhoto;quarter=tilt=0;syncEditUI();resetCrop();toggleMode('crop');
+ $('auto').classList.toggle('hide',!('FaceDetector'in window));const p=pixels();
+ showStatus(img.naturalWidth<p.w||img.naturalHeight<p.h?'This photo has low resolution for the selected size. Try a higher-quality original.':'Align the head with the guides, then download.');if('FaceDetector'in window)autoFrame(false)
+ };img.onerror=()=>{if(isFile)URL.revokeObjectURL(src);if(serial===sourceLoad)showStatus('Unable to open this image. Try a JPEG or PNG.',true)};img.src=src}
+function fromFile(input){const f=input.files?.[0];if(f)loadPhoto(URL.createObjectURL(f),true);input.value=''}
+$('take').onclick=startCamera;$('upload').onclick=()=>$('fileInput').click();$('fileInput').onchange=()=>fromFile($('fileInput'));$('cameraInput').onchange=()=>fromFile($('cameraInput'));$('cancelCamera').onclick=()=>{stopCamera();toggleMode('empty');showStatus()};$('capture').onclick=()=>{if(!video.videoWidth)return;let c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;c.getContext('2d').drawImage(video,0,0);loadPhoto(c.toDataURL('image/jpeg',.98))};
+$('reset').onclick=()=>{resetCrop();showStatus('Crop reset.')};
+$('replace').onclick=()=>{sourceLoad++;if(photoURL?.startsWith('blob:'))URL.revokeObjectURL(photoURL);photo=originalPhoto=photoURL=null;quarter=tilt=0;syncEditUI();toggleMode('empty');updateSheet();showStatus();exportStatus()};
+$('guideToggle').onchange=e=>$('cropGuides').classList.toggle('hide',!e.target.checked);
+$('rotateLeft').onclick=()=>{quarter=(quarter+3)%4;refreshPhoto();showStatus('Rotated left. Adjust the crop if needed.')};
+$('rotateRight').onclick=()=>{quarter=(quarter+1)%4;refreshPhoto();showStatus('Rotated right. Adjust the crop if needed.')};
+$('straighten').oninput=e=>$('tiltValue').textContent=e.target.value+'°';
+$('straighten').onchange=e=>{tilt=Number(e.target.value);refreshPhoto();showStatus('Straightened. Adjust the crop if needed.')};
+$('resetEdits').onclick=()=>{quarter=tilt=0;refreshPhoto();showStatus('Restored the original photo and crop.')};
+$('zoom').oninput=e=>{let old=zoom;zoom=Number(e.target.value);offsetX*=zoom/old;offsetY*=zoom/old;setZoomLabel();render(false)};
+$('zoom').onchange=updateSheet;
+function pointInCanvas(e){const rect=frame.getBoundingClientRect();return {x:(e.clientX-rect.left)*preview.width/rect.width,y:(e.clientY-rect.top)*preview.height/rect.height}}
+function gestureInfo(){const p=[...pointers.values()];if(!p.length)return null;if(p.length===1)return {x:p[0].x,y:p[0].y,d:0};return{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}}
+function startGesture(){const info=gestureInfo();gesture=info?{...info,ox:offsetX,oy:offsetY,z:zoom}:null}
+frame.addEventListener('pointerdown',e=>{if(!photo||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();pointers.set(e.pointerId,pointInCanvas(e));frame.setPointerCapture(e.pointerId);frame.classList.add('dragging');startGesture()});
+frame.addEventListener('pointermove',e=>{if(!gesture||!pointers.has(e.pointerId))return;e.preventDefault();pointers.set(e.pointerId,pointInCanvas(e));const now=gestureInfo();if(gesture.d>0&&now.d>0){zoom=Math.max(1,Math.min(4,gesture.z*now.d/gesture.d));const ratio=zoom/gesture.z;offsetX=now.x-preview.width/2-(gesture.x-preview.width/2-gesture.ox)*ratio;offsetY=now.y-preview.height/2-(gesture.y-preview.height/2-gesture.oy)*ratio;setZoomLabel()}else{offsetX=gesture.ox+now.x-gesture.x;offsetY=gesture.oy+now.y-gesture.y}render(false)});
+function stopDrag(e){pointers.delete(e.pointerId);startGesture();if(!pointers.size){frame.classList.remove('dragging');updateSheet()}}
+frame.addEventListener('pointerup',stopDrag);frame.addEventListener('pointercancel',stopDrag);frame.addEventListener('lostpointercapture',stopDrag);
+function frameHead(top,chin){if(chin.y-top.y<photo.height*.025){showStatus('Head and chin points are too close. Try again.',true);return}let p=pixels(),s=size(),headH=chin.y-top.y,sc=s.head*p.h/headH,base=fitBase(p.w,p.h);zoom=Math.max(1,Math.min(4,sc/base));setZoomLabel();sc=base*zoom;let center=(top.x+chin.x)/2;offsetX=(photo.width/2-center)*sc;offsetY=s.top*p.h-p.h/2+(photo.height/2-top.y)*sc;let wanted={x:offsetX,y:offsetY};render();let limited=Math.abs(offsetX-wanted.x)>2||Math.abs(offsetY-wanted.y)>2||Math.abs(sc-s.head*p.h/headH)>.01;showStatus(limited?'Framing adjusted as far as the original allows. Check the guides; a wider photo may work better.':'Framing adjusted. Check the preview before downloading.',limited)}
+function resetMarks(){marks=[];$('markWrap').querySelectorAll('.mark-dot').forEach(e=>e.remove());$('markTitle').textContent='Mark top of head';$('markHelp').textContent='Tap the very top of your head (not the edge of the photo).'}
+$('mark').onclick=()=>{resetMarks();$('markImg').src=photo.toDataURL('image/jpeg',.9);$('markModal').classList.remove('hide')};$('markCancel').onclick=()=>$('markModal').classList.add('hide');$('markRestart').onclick=resetMarks;document.addEventListener('keydown',e=>{if(e.key==='Escape')$('markModal').classList.add('hide')});
+$('markImg').onclick=e=>{const r=e.target.getBoundingClientRect(),scale=Math.min(r.width/photo.width,r.height/photo.height),iw=photo.width*scale,ih=photo.height*scale,x=e.clientX-r.left-(r.width-iw)/2,y=e.clientY-r.top-(r.height-ih)/2;if(x<0||x>iw||y<0||y>ih)return;marks.push({x:x/scale,y:y/scale});if(marks.length===1){let dot=document.createElement('div');dot.className='mark-dot';dot.style.left=(e.clientX-r.left)+'px';dot.style.top=(e.clientY-r.top)+'px';$('markWrap').append(dot);$('markTitle').textContent='Mark bottom of chin';$('markHelp').textContent='Tap the center at the bottom of your chin.'}else{frameHead(marks[0],marks[1]);$('markModal').classList.add('hide')}};
+async function autoFrame(explicit){try{const current=photo,detector=new FaceDetector({fastMode:true,maxDetectedFaces:2}),faces=await detector.detect(photo);if(current!==photo||mode!=='crop')return;if(faces.length!==1)throw Error();let b=faces[0].boundingBox;frameHead({x:b.x+b.width/2,y:Math.max(0,b.y-b.height*.23)},{x:b.x+b.width/2,y:b.y+b.height});showStatus('Estimated auto framing. Verify the crown and chin guides.')}catch(e){if(explicit)showStatus('Automatic face detection unavailable. Use Mark crown & chin.',true)}}
+$('auto').onclick=()=>autoFrame(true);
+function makeSheet(){const c=document.createElement('canvas');c.width=1500;c.height=2100;const g=c.getContext('2d'),{c:cols,r,w,h,gap}=sheetLayout();g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);let left=Math.round((1500-cols*w-(cols-1)*gap)/2),top=Math.round((2100-r*h-(r-1)*gap)/2);for(let y=0;y<r;y++)for(let x=0;x<cols;x++)g.drawImage(preview,left+x*(w+gap),top+y*(h+gap),w,h);return c}
+async function jpeg300(canvas,quality=.96){const b=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(!b)throw Error('Could not generate JPEG');const data=new Uint8Array(await b.arrayBuffer());if(data[2]===0xff&&data[3]===0xe0&&String.fromCharCode(...data.slice(6,11))==='JFIF\0'){data[13]=1;data[14]=1;data[15]=44;data[16]=1;data[17]=44;return new Blob([data],{type:'image/jpeg'})}const jfif=new Uint8Array([0xff,0xe0,0,16,74,70,73,70,0,1,1,1,1,44,1,44,0,0]);return new Blob([data.slice(0,2),jfif,data.slice(2)],{type:'image/jpeg'})}
+function exportStatus(message='',error=false){
+ const el=$('exportResult');el.textContent=message;el.classList.toggle('hide',!message);el.classList.toggle('error',error);
+}
+function getMaxBytes(){
+ const raw=$('maxKB').value.trim();if(!raw)return null;
+ const n=Number(raw);if(!Number.isInteger(n)||n<1||n>20000)throw Error('Enter a whole number from 1 to 20,000 KB, or clear the limit.');
+ return n*1000;
+}
+function syncLimit(){
+ const val=$('maxKB').value;
+ document.querySelectorAll('.limit-chip').forEach(button=>{const active=button.dataset.limit===val;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+ exportStatus();
+}
+$('maxKB').oninput=syncLimit;
+document.querySelectorAll('.limit-chip').forEach(b=>b.onclick=()=>{$('maxKB').value=b.dataset.limit;syncLimit()});
+async function compressToLimit(canvas,limit){
+ // Test actual bytes rather than an approximate quality-to-size ratio.
+ const original=await jpeg300(canvas,.96);if(limit===null||original.size<=limit)return original;
+ let best=await jpeg300(canvas,0);
+ if(best.size>limit)throw Error('Cannot fit this photo below '+(limit/1000)+' KB at '+canvas.width+' × '+canvas.height+' px. Increase the limit; dimensions will not be reduced.');
+ let lo=0,hi=.96;
+ for(let i=0;i<9;i++){
+   const mid=(lo+hi)/2,trial=await jpeg300(canvas,mid);
+   if(trial.size<=limit){if(trial.size>0)best=trial;lo=mid}else hi=mid;
+ }
+ return best;
+}
+async function download(canvas,name,digital=false){
+ const button=$(digital?'digital':'downloadSheet');
+ if(button.disabled)return;
+ button.disabled=true;
+ const originalLabel=button.querySelector('span')?.textContent;
+ if(digital){button.querySelector('span').textContent='Preparing photo…';exportStatus('Compressing and checking the JPEG…')}
+ try{
+   const limit=digital?getMaxBytes():null;
+   // Snapshot the photo so touch edits made during compression cannot change the output.
+   const snapshot=canvasOf(canvas.width,canvas.height);snapshot.getContext('2d').drawImage(canvas,0,0);
+   const blob=await compressToLimit(snapshot,limit),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   const kb=(blob.size/1000).toFixed(1),detail=kb+' KB · '+snapshot.width+' × '+snapshot.height+' px';
+   if(digital)exportStatus('Saved '+detail+(limit!==null?' · Within limit':''));
+   else showStatus('Print sheet ready · '+detail);
+ }catch(e){if(digital)exportStatus(e?.message||'Could not create the image. Try again.',true);else showStatus('Could not create the print sheet. Try again.',true)}
+ finally{button.disabled=mode!=='crop';if(digital&&originalLabel)button.querySelector('span').textContent=originalLabel}
+}
+$('digital').onclick=()=>download(preview,'passport-photo-'+pixels().w+'x'+pixels().h+'.jpg',true);
+$('downloadSheet').onclick=()=>download(makeSheet(),'passport-photo-sheet-5x7.jpg');
+$('print').onclick=()=>{const c=makeSheet();$('printArea').replaceChildren(c);window.print()};
+window.addEventListener('resize',fitFrames);window.addEventListener('pagehide',stopCamera);
+stage.addEventListener('dragover',e=>e.preventDefault());stage.addEventListener('drop',e=>{e.preventDefault();let f=e.dataTransfer.files?.[0];if(f?.type.startsWith('image/'))loadPhoto(URL.createObjectURL(f),true)});
+createSizes();guides();updateSheet();fitFrames();syncLimit();
+</script>
+</body></html>
